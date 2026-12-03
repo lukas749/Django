@@ -1,3 +1,6 @@
+{% extends "ulohy/base.html" %}
+
+{% block obsah %}
 <p>Volám sa {{meno}}</p>
 {% if vek >= 18%}
 <p>Som plnoletý/á.</p>
@@ -13,3 +16,4 @@
     <li> Žiadne obľúbené predmety </li>
     {% endfor %}
 </ul>
+{% endblock %}

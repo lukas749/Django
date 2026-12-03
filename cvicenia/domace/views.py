@@ -1,5 +1,5 @@
 from django.shortcuts import render, HttpResponse
-def domace(request):
+def du2_vizitka(request):
     kontext = {
         "meno": "Lukáš",
         "vek": 17,
@@ -23,3 +23,6 @@ def du3_teplota(request):
         vysledok = f"{vysledok:.1f} {jednotka}"
         
     return render(request, "domace/du3_teplota.html", {"vysledok": vysledok})
+
+def du_index(request):
+    return render(request, "domace/du_index.html")
