@@ -1,0 +1,17 @@
+ {% extends "ulohy/base.html" %}
+{% block titulok%}Body Mass Index{%endblock%}
+{% block obsah %}
+
+<h1>BMI kalkulačka</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>Výška v centimetroch<input type = "number" name= "vyska" step="any" required></label>
+    <label>Hmotnosť v kilogramoch<input type = "number" name="vaha" step = "any" required></label>
+    <button> Zisti moje BMI!</button>
+</form>
+
+{% if BMI != None%}
+<div class="alert alert-success" role="alert"> Vaše BMI je {{BMI}} -> {{kategoria}}</div>  
+{%endif%}
+
+{%endblock%}

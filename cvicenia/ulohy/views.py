@@ -39,15 +39,32 @@ def sucet(request):
 def kalkulacka(request):
     vysledok = None
     if request.method == "POST":
-        cislo_1  = int(request.POST["cislo_1"])
-        cislo_2  = int(request.POST["cislo_2"])
+        cislo_1  = float(request.POST["cislo_1"])
+        cislo_2  = float(request.POST["cislo_2"])
         znamienko = request.POST["znamienko"]
+        
         if znamienko == "+":
             vysledok = cislo_1 + cislo_2
         elif znamienko == "-":
             vysledok = cislo_1 - cislo_2
-        else:
+        elif znamienko == "*":
             vysledok = cislo_1 * cislo_2
+        elif znamienko == "/":
+            if cislo_2 == 0:
+                chyba = "neplatne cislo"
+            else:
+                vysledok = cislo_1 / cislo_2
+        elif znamienko == "%":
+            if cislo_2 == 0:
+                chyba = "neplatne cislo"
+            else:
+                vysledok = cislo_1 % cislo_2
+        else:
+            if cislo_2 == 0:
+                chyba = "neplatne cislo"
+            else:
+                vysledok = cislo_1 // cislo_2
+
     return render(request, 'ulohy/kalkulacka.html', {"vysledok": vysledok} )
 
 def obdlznik(request):
@@ -67,3 +84,46 @@ def obdlznik(request):
 def index(request):
 
     return render(request, "ulohy/index.html")
+
+def bmi(request):
+    BMI = None
+    if request.method == "POST":
+        vyska  = float(request.POST["vyska"])
+        vaha  = float(request.POST["vaha"])
+
+        vyska = vyska / 100
+
+        BMI = vaha / (vyska ** 2)
+
+        BMI = round(BMI, 1)
+
+        if BMI < 18.5:
+            kategoria = "Podváha"
+        elif 18.5 < BMI < 24.9:
+            kategoria = "Normálna hmotnosť"
+        elif 25 < BMI < 29.9:
+            kategoria = "Nadváha"
+        elif 30 < BMI < 34.9:
+            kategoria = "Obezita 1. stupňa"
+        elif 35 < BMI < 39.9:
+            kategoria = "Obezita 2. stupňa"
+        elif 40 < BMI:
+            kategoria = "Obezita 3. stupňa" 
+    return render(request, "ulohy/bmi.html", {"BMI" : BMI, "kategoria" : kategoria})
+
+def cas(request):
+    vysledny_cas = None
+
+    if request.method == "POST":
+        cas  = float(request.POST["cas"])
+
+        if cas < 60:
+           vysledny_cas = f"{cas//60} sekund"
+        elif 59 < cas < 3600:
+            vysledny_cas = f"{cas//60} minut {cas%60} sekund"
+        elif cas > 3600:
+            vysledny_cas = f"{cas//3600}hodin {(cas%3600)// 60} minut {(cas//3600)%60} sekund"
+        
+        return render(request, "ulohy/cas.html", {"vysledny_cas" : vysledny_cas})    
+
+    return render(request, "ulohy/cas.html", {"vysledny_cas" : vysledny_cas})

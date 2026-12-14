@@ -1,0 +1,16 @@
+ {% extends "ulohy/base.html" %}
+{% block titulok%}Prevod casu{%endblock%}
+{% block obsah %}
+
+<h1>Prevodník času</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>cas v sekundach<input type = "number" name= "cas" step="any" required></label>
+    <button> prerataj</button>
+</form>
+
+{% if vysledny_cas != None%}
+<div class="alert alert-success" role="alert">  {{vysledny_cas}}</div>  
+{%endif%}
+
+{%endblock%}
